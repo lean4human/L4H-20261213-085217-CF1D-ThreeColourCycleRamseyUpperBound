@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "圈长 $n$ 为整数，满足 $n\\ge 4$。",
+      "id": "cycle-length",
+      "lean_fragment": "∀ (n : ℕ), 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every colouring of the edges of the complete graph $K_m$ using three available colours",
+      "id": "edge-colouring",
+      "lean_fragment": "∀ coloring : Sym2 (Fin (4 * n - 3)) → Fin 3,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 4$, $$R_3(C_n)\\le 4n-3.$$ Equivalently, every three-colouring of the edges of $K_{4n-3}$ contains a monochromatic $n$-cycle.",
+      "id": "ramsey-upper-bound",
+      "lean_fragment": "∀ (n : ℕ), 4 ≤ n →\n  ∀ coloring : Sym2 (Fin (4 * n - 3)) → Fin 3,\n    ∃ (color : Fin 3) (f : Fin n ↪ Fin (4 * n - 3)),\n      ∀ i j : Fin n, (SimpleGraph.cycleGraph n).Adj i j →\n        coloring (Sym2.mk (f i) (f j)) = color",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "圈上的顶点两两不同",
+      "id": "distinct-vertices",
+      "lean_fragment": "f : Fin n ↪ Fin (4 * n - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "requires a common colour on the cycle edges.",
+      "id": "monochromatic-cycle",
+      "lean_fragment": "    ∃ (color : Fin 3) (f : Fin n ↪ Fin (4 * n - 3)),\n      ∀ i j : Fin n, (SimpleGraph.cycleGraph n).Adj i j →\n        coloring (Sym2.mk (f i) (f j)) = color",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55146eeceac29c1b4123f77863db6486483b4d64",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the finite colouring condition at the proposed threshold for every eligible length. It expresses a witness by one colour and an injective placement of the cycle, so either a universal proof or a counterexample colouring at an eligible length can settle the claim.",
+      "credit": "J. A. Bondy and Paul Erdős proposed the bound, recorded in two 1981 papers by Erdős. Their 1973 paper gives the odd-cycle lower bound. Tomasz Łuczak gave asymptotic upper bounds. Yoshiharu Kohayakawa, Miklós Simonovits and Jozef Skokan settled sufficiently large odd lengths. Fabricio Siqueira Benevides and Jozef Skokan determined the value for sufficiently large even lengths. Matthew Jenssen and Jozef Skokan extended the large odd result to each fixed palette of at least two colours. Skyler Niedzielski formalised the odd lower bound.",
+      "motivation": "This conjecture asks how large a complete graph must be to force a cycle of a prescribed length when each edge is given one of three colours. The bound is sharp for odd lengths if it holds. The first unsettled odd length in the April 2026 survey is nine.",
+      "statement": "Let $C_n$ be the cycle on $n$ vertices. For a graph $G$, let $R_3(G)$ be the least integer $m$ such that every colouring of the edges of the complete graph $K_m$ using three available colours contains a monochromatic copy of $G$ as a subgraph.\n\nProve that for every integer $n\\ge 4$, $$R_3(C_n)\\le 4n-3.$$ Equivalently, every three-colouring of the edges of $K_{4n-3}$ contains a monochromatic $n$-cycle.",
+      "title": "Bondy–Erdős conjecture on three-colour Ramsey numbers of cycles"
+    },
+    "zh": {
+      "contribution": "Lean 在猜想给出的顶点数处写出每个允许圈长的有限染色条件，用一个公共颜色和一个单射表示单色圈。统一证明可以确证这个命题，某个允许圈长的反例染色可以否证它。",
+      "credit": "J. A. Bondy 与 Paul Erdős 提出该上界，由 Erdős 在两篇 1981 年论文中记载。两人的 1973 年论文给出奇圈下界。Tomasz Łuczak 给出渐近上界。Yoshiharu Kohayakawa、Miklós Simonovits 和 Jozef Skokan 解决了充分大奇圈，Fabricio Siqueira Benevides 与 Jozef Skokan 确定了充分大偶圈的值。Matthew Jenssen 与 Jozef Skokan 将大奇圈结果推广到任意固定的至少两种颜色。Skyler Niedzielski 形式化了奇圈下界。",
+      "motivation": "这个猜想问完全图需要多少顶点，才能在任意三色边染色下保证出现指定长度的单色圈。若猜想成立，奇圈的上界会达到已知下界。2026 年 4 月的综述指出，九圈是首个仍待确定的奇圈情形。",
+      "statement": "令 $C_n$ 为有 $n$ 个顶点的圈。对图 $G$，定义 $R_3(G)$ 为满足下述条件的最小整数 $m$。以三种颜色给完全图 $K_m$ 的边任意着色，所得图中必有一个与 $G$ 同构的单色子图。\n\n证明对每个整数 $n\\ge 4$，都有 $$R_3(C_n)\\le 4n-3.$$等价地，完全图 $K_{4n-3}$ 的任意三色边染色都含一个单色的 $n$ 圈。",
+      "title": "邦迪–埃尔德什关于圈的三色 Ramsey 数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085217-CF1D-ThreeColourCycleRamseyUpperBound",
+  "review_scope": {
+    "boundary_cases": "三角形三色 Ramsey 数为 17，超过公式在 n=3 给出的 9。两处 1981 年原式均省写下界，第 18 版综述给出明确的 n≥4。其表 XII 中 n=4 的 Ramsey 数为 11，满足猜想的 13 上界。https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61",
+    "correspondence": {
+      "conclusion": "每个允许的 n 上，K_{4n−3} 的任意边染色中都存在一个单色 Cₙ。一个颜色见证适用于圈上的全部边。",
+      "correspondence": "自然数量词覆盖全部合格整数。Fin 表示有标号的有限顶点集，Sym2 表示无序端点，f 的单射性和 cycleGraph 上的等色条件构成单色子图。去掉对角元与任意补齐对角元给出两种染色描述的互相转换。阈值单调性给出 Ramsey 数与固定顶点数表述的等价。",
+      "definitions": "Cₙ 是简单 n 圈，Kₘ 是无环无向完全图。R₃(G) 是保证任意三色边染色均含单色 G 子图的最少宿主顶点数。所求为普通子图。",
+      "hypotheses": "长度为至少四的整数，边色来自三个可用标签，每条边有一个颜色。量词遍历所有宿主边染色。",
+      "reviewer": "site-review-XL4RPQBSd19gW2dFgOhhpO4_AqyiNws7HGY4CvCnurY",
+      "scope": "本条登记式（3）和式（15）共载的三色对角圈上界，含奇偶两类长度。奇圈等号是结合下界得到的推论。充分大长度的证明属于部分解答。",
+      "source_statement": "Erdős 在 Combinatorica 1981 第五节公式（3）写 r(Cₙ,Cₙ,Cₙ)≤4n−3，并在同页定义多色图 Ramsey 数与 n 顶点的圈。Calcutta 论文印刷第 13 页式（15）用同一弱不等式，两处分别直接确认 Bondy 和 Erdős 的归属。Radziszowski 第 18 版第 61 页明确给出 n≥4。https://users.renyi.hu/~p_erdos/1981-16.pdf#page=9 https://users.renyi.hu/~p_erdos/1981-32.pdf#page=5 https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61"
+    },
+    "dependencies": "核对用户提供的 Mathlib CycleGraph 和 Sym2 固定源码。Formal Conjectures 固定提交的 erdos_556 以 multicolourRamsey 表达同一下界条件和上界，其边染色覆盖完全图并在一个颜色类中要求普通子图。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/556.lean",
+    "domains": "n 遍历自然数且满足 n≥4。宿主顶点集为 Fin (4n−3)，三色集合为 Fin 3，圈顶点集为 Fin n。",
+    "nonvacuity": "每个长度的宿主都有足够顶点，颜色函数有常值实例，圈邻接并非空关系。奇 n 时，四组各 n−1 个顶点的经典构造避开 Cₙ，说明减少一个宿主顶点会失去普遍保证。",
+    "preparer": "site-publication-55146eeceac29c1b4123f77863db6486483b4d64",
+    "reviewer": "site-review-XL4RPQBSd19gW2dFgOhhpO4_AqyiNws7HGY4CvCnurY",
+    "source_sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
+    "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. A. Bondy",
+      "Paul Erdős"
+    ],
+    "locator": "Erdős, Combinatorica 1 (1981), Section V, equation (3), archive PDF page 9. Also Erdős, Lecture Notes in Mathematics 885 (1981), printed page 13, equation (15). Radziszowski, Small Ramsey Numbers, revision 18, Section 6.3.1, page 61, specifies lengths at least four.",
+    "path": "README.md",
+    "prior_credit": "Bondy and Erdős proposed the upper bound and established the odd-cycle lower bound. Łuczak proved asymptotic upper bounds. Kohayakawa, Simonovits and Skokan proved the sharp value for sufficiently large odd lengths, and Benevides and Skokan determined the value for sufficiently large even lengths. Jenssen and Skokan later proved the large odd case for every fixed number of colours. Niedzielski formalised the lower bound for odd lengths.",
+    "revision": "55146eeceac29c1b4123f77863db6486483b4d64",
+    "sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a"
+  },
+  "source_digest": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
+  "sources": {
+    "README.md": {
+      "sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n : ℕ), 4 ≤ n →\n  ∀ coloring : Sym2 (Fin (4 * n - 3)) → Fin 3,\n    ∃ (color : Fin 3) (f : Fin n ↪ Fin (4 * n - 3)),\n      ∀ i j : Fin n, (SimpleGraph.cycleGraph n).Adj i j →\n        coloring (Sym2.mk (f i) (f j)) = color\n)\n",
+    "state": "preparing",
+    "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b"
+  },
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b",
-      "source": {
-        "revision": "55146eeceac29c1b4123f77863db6486483b4d64",
-        "path": "README.md",
-        "sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
-        "authors": [
-          "J. A. Bondy",
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, Combinatorica 1 (1981), Section V, equation (3), archive PDF page 9. Also Erdős, Lecture Notes in Mathematics 885 (1981), printed page 13, equation (15). Radziszowski, Small Ramsey Numbers, revision 18, Section 6.3.1, page 61, specifies lengths at least four.",
-        "prior_credit": "Bondy and Erdős proposed the upper bound and established the odd-cycle lower bound. Łuczak proved asymptotic upper bounds. Kohayakawa, Simonovits and Skokan proved the sharp value for sufficiently large odd lengths, and Benevides and Skokan determined the value for sufficiently large even lengths. Jenssen and Skokan later proved the large odd case for every fixed number of colours. Niedzielski formalised the lower bound for odd lengths."
-      },
       "reading": {
         "en": {
           "statement": "Let $C_n$ be the cycle on $n$ vertices. For a graph $G$, let $R_3(G)$ be the least integer $m$ such that every colouring of the edges of the complete graph $K_m$ using three available colours contains a monochromatic copy of $G$ as a subgraph.\n\nProve that for every integer $n\\ge 4$, $$R_3(C_n)\\le 4n-3.$$ Equivalently, every three-colouring of the edges of $K_{4n-3}$ contains a monochromatic $n$-cycle.",
@@ -36,7 +23,44 @@
           "title": "邦迪–埃尔德什关于圈的三色 Ramsey 数的猜想",
           "value": "猜想涵盖奇偶两类圈长，其上界在奇圈情形可达到下界。将每个圈长的条件写成有限边染色命题后，Lean 可以核验统一证明或具体的反例染色。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "三角形三色 Ramsey 数为 17，超过公式在 n=3 给出的 9。两处 1981 年原式均省写下界，第 18 版综述给出明确的 n≥4。其表 XII 中 n=4 的 Ramsey 数为 11，满足猜想的 13 上界。https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61",
+        "correspondence": {
+          "conclusion": "每个允许的 n 上，K_{4n−3} 的任意边染色中都存在一个单色 Cₙ。一个颜色见证适用于圈上的全部边。",
+          "correspondence": "自然数量词覆盖全部合格整数。Fin 表示有标号的有限顶点集，Sym2 表示无序端点，f 的单射性和 cycleGraph 上的等色条件构成单色子图。去掉对角元与任意补齐对角元给出两种染色描述的互相转换。阈值单调性给出 Ramsey 数与固定顶点数表述的等价。",
+          "definitions": "Cₙ 是简单 n 圈，Kₘ 是无环无向完全图。R₃(G) 是保证任意三色边染色均含单色 G 子图的最少宿主顶点数。所求为普通子图。",
+          "hypotheses": "长度为至少四的整数，边色来自三个可用标签，每条边有一个颜色。量词遍历所有宿主边染色。",
+          "reviewer": "site-review-XL4RPQBSd19gW2dFgOhhpO4_AqyiNws7HGY4CvCnurY",
+          "scope": "本条登记式（3）和式（15）共载的三色对角圈上界，含奇偶两类长度。奇圈等号是结合下界得到的推论。充分大长度的证明属于部分解答。",
+          "source_statement": "Erdős 在 Combinatorica 1981 第五节公式（3）写 r(Cₙ,Cₙ,Cₙ)≤4n−3，并在同页定义多色图 Ramsey 数与 n 顶点的圈。Calcutta 论文印刷第 13 页式（15）用同一弱不等式，两处分别直接确认 Bondy 和 Erdős 的归属。Radziszowski 第 18 版第 61 页明确给出 n≥4。https://users.renyi.hu/~p_erdos/1981-16.pdf#page=9 https://users.renyi.hu/~p_erdos/1981-32.pdf#page=5 https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61"
+        },
+        "dependencies": "核对用户提供的 Mathlib CycleGraph 和 Sym2 固定源码。Formal Conjectures 固定提交的 erdos_556 以 multicolourRamsey 表达同一下界条件和上界，其边染色覆盖完全图并在一个颜色类中要求普通子图。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/556.lean",
+        "domains": "n 遍历自然数且满足 n≥4。宿主顶点集为 Fin (4n−3)，三色集合为 Fin 3，圈顶点集为 Fin n。",
+        "evidence": {
+          "audit_sha256": "bc0ac28bb46909aea5b382da8ced243c4eae175d07d8b8db61a6ed36993d3c68",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99e83602483effd024d41cce025774cb5ba83d1697fb3f87476f8e06b7d28a26"
+        },
+        "nonvacuity": "每个长度的宿主都有足够顶点，颜色函数有常值实例，圈邻接并非空关系。奇 n 时，四组各 n−1 个顶点的经典构造避开 Cₙ，说明减少一个宿主顶点会失去普遍保证。",
+        "preparer": "site-publication-55146eeceac29c1b4123f77863db6486483b4d64",
+        "reviewer": "site-review-XL4RPQBSd19gW2dFgOhhpO4_AqyiNws7HGY4CvCnurY",
+        "source_sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
+        "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b"
+      },
+      "source": {
+        "authors": [
+          "J. A. Bondy",
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Combinatorica 1 (1981), Section V, equation (3), archive PDF page 9. Also Erdős, Lecture Notes in Mathematics 885 (1981), printed page 13, equation (15). Radziszowski, Small Ramsey Numbers, revision 18, Section 6.3.1, page 61, specifies lengths at least four.",
+        "path": "README.md",
+        "prior_credit": "Bondy and Erdős proposed the upper bound and established the odd-cycle lower bound. Łuczak proved asymptotic upper bounds. Kohayakawa, Simonovits and Skokan proved the sharp value for sufficiently large odd lengths, and Benevides and Skokan determined the value for sufficiently large even lengths. Jenssen and Skokan later proved the large odd case for every fixed number of colours. Niedzielski formalised the lower bound for odd lengths.",
+        "revision": "55146eeceac29c1b4123f77863db6486483b4d64",
+        "sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a"
+      },
+      "state": "ready",
+      "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b"
     }
   }
 }
