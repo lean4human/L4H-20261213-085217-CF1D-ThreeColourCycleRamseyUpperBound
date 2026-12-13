@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b",
       "source": {
-        "revision": "36de974419e684e442514633b14753a0f83c9c3f",
+        "revision": "55146eeceac29c1b4123f77863db6486483b4d64",
         "path": "README.md",
-        "sha256": "8f137df078e763f26f8e8521e11dab2d6551be90626e713083c204d6c8715b5c",
+        "sha256": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
         "authors": [
           "J. A. Bondy",
           "Paul Erdős"
