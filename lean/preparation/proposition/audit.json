@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "四圈是首个实例。三圈的三色 Ramsey 数为 17，而 4×3−3=9，因此把 n=3 纳入会使全称命题为假。",
+      "clause": "cycle-length",
+      "conclusion": "对每个允许的圈长，论证必须在 4n−3 个顶点上找到对应长度的单色圈。",
+      "definitions": "原文的 circuit of n vertices 是有 n 个顶点的简单圈。符合下界的整数与相应 Lean 自然数一一对应。",
+      "dependencies": "两处 1981 年公式附近未明记长度下界。Radziszowski 第 18 版第 61 页明确写出 n≥4，表 XII 给出三角形数值。",
+      "hypotheses": "长度条件仅为四及以上，每个满足条件的 n 都进入后续的任意边染色命题。",
+      "nonvacuity": "n=4 与 n=5 分别给出 13 和 17 个顶点的宿主，均有相应长度的简单圈及三标签染色。",
+      "quantifiers": "外层全称量化对每个满足下界的圈长分别断言同一个上界公式。奇数和偶数都在定义域内。",
+      "scope_and_credit": "Bondy 与 Erdős 的文献采用的表述覆盖两个奇偶类。单独证明大奇圈或大偶圈仅解决相应长度的限制情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sym2 也含形如 {v,v} 的对角元。真边染色可在对角元任意补色，每个 Lean 染色限制在真边上又给出原文的染色。",
+      "clause": "edge-colouring",
+      "conclusion": "对任意完全图边染色，某个颜色类都应含有所求圈。颜色类允许随染色改变。",
+      "definitions": "Fin 3 给出三个可用标签。Sym2 将互换端点的有序对归并成同一个无序对，互异端点对恰为完全图的边。",
+      "dependencies": "固定 Mathlib 的 Sym2 使用交换端点的商。cycleGraph 的邻接排除相同端点，嵌入保留互异性，故对角值从不参与判定。",
+      "hypotheses": "每条宿主边有且只有一个颜色标签。包括只使用一色或两色的函数，符合三种颜色可用的约定。",
+      "nonvacuity": "任一常值函数都是允许的着色，量词也包含边色混合的函数，因此并无满射或非空颜色类前提。",
+      "quantifiers": "先固定长度和宿主大小，再遍历全部边着色。后面的颜色和圈嵌入可以依赖当前着色。",
+      "scope_and_credit": "Erdős 原文第五节定义 r(G₁,…,Gᵣ) 后，在式（3）中令全体三个图等于 Cₙ。这给出同一个固定三色问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n≥4 下 4n−3≥n，Lean 自然数减法与题面整数算式一致。在 n=4 时界为 13，表 XII 的已知值为 11。",
+      "clause": "ramsey-upper-bound",
+      "conclusion": "Pₙ(4n−3) 给出 Ramsey 数至多 4n−3。反过来可将染色限制到大小为 Ramsey 数的顶点子集，并把其中的圈嵌入宿主。",
+      "definitions": "令 Pₙ(m) 表示在 m 个顶点上每种三色边染色都含单色 Cₙ。R₃(Cₙ) 是使 Pₙ 成立的最小 m。",
+      "dependencies": "固定 Formal Conjectures 的 multicolourRamsey 用满足完全图染色性质的顶点数集合的下确界。这里以阈值处的性质表达同一上界。",
+      "hypotheses": "完全图的边染色在任意顶点子集上仍是相应完全图的边染色，因此 Pₙ 对宿主顶点数向上单调。",
+      "nonvacuity": "三色团 Ramsey 定理保证每个固定长度的阈值存在，因为单色 Kₙ 含 Cₙ。否定冻结命题给出某个允许长度及其避免该圈的染色。",
+      "quantifiers": "对每个 n≥4 和 K_{4n−3} 的每个染色，存在一对颜色和圈见证，其全部圈边满足该颜色。",
+      "scope_and_credit": "两个 1981 年出处都写弱不等号。奇圈下界说明若上界成立便取等，偶圈仍只要求上界。相邻的非对角和路径问题各有独立目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使 n=4，四个位置也必须取四个不同顶点，沿一条边往返产生的闭游走无法满足这个映射条件。",
+      "clause": "distinct-vertices",
+      "conclusion": "见证含恰好 n 个不同顶点，按循环次序排列后形成与 Cₙ 同构的子图。",
+      "definitions": "Fin n 提供 n 个圈顶点，以 f 的单射性保证宿主中的对应顶点两两不同。",
+      "dependencies": "Lean 的 ↪ 是带单射性的函数类型。与后续 Cₙ 邻接条件合用，就实现原文 subgraph 所要求的图复制。",
+      "hypotheses": "宿主是完全图，任意两个互异像顶点之间都有一条边，可以按圈的邻接关系选择子图。",
+      "nonvacuity": "由 4n−3≥n，送每个位置到相同编号的宿主顶点提供单射。余下的实质条件是该圈边在给定着色中同色。",
+      "quantifiers": "每个染色给出一个全圈共用的 f。圈的各个位置在同一次顶点映射下对应到宿主。",
+      "scope_and_credit": "从原文定义到冻结目标，复制的是整条简单 n 圈。宿主中像顶点之间的弦可以保留任意颜色。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在四圈上，闭合边从位置 3 连到位置 0，四条圈边全部受约束。两条对角线无颜色约束。",
+      "clause": "monochromatic-cycle",
+      "conclusion": "整条简单圈所有边在一个颜色类内。非邻接位置的宿主边可以与圈边同色或异色。",
+      "definitions": "对允许的 n，cycleGraph n 的邻接以 Fin n 的模 n 差为正一或负一给出，包含最后一个顶点与首顶点间的闭合边。",
+      "dependencies": "固定 Mathlib 的 cycleGraph_adj 给出模 n 的相邻条件。Sym2.mk 交换两端后表示同一条边，所以邻接的两种方向一致。",
+      "hypotheses": "只有 Cₙ 本身的邻接对触发等色要求。每一条圈边的两个宿主端点都由同一个嵌入给出。",
+      "nonvacuity": "每个允许长度的 cycleGraph 都有相邻顶点，包括首尾相接的一对，故颜色等式确实检查到边。",
+      "quantifiers": "同一个存在量化的 color 约束全部相邻顶点对。量化顶点对的位置在选出 color 和 f 之后。",
+      "scope_and_credit": "精确使用 Erdős 对单色子图的定义。Palomar 登记的奇圈定理给出的是反方向下界，故它提供最优性背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99e83602483effd024d41cce025774cb5ba83d1697fb3f87476f8e06b7d28a26",
+  "repository": "lean4human/L4H-20261213-085217-CF1D-ThreeColourCycleRamseyUpperBound",
+  "reviewer_operation": "site-review-XL4RPQBSd19gW2dFgOhhpO4_AqyiNws7HGY4CvCnurY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两处 1981 年扫描原件的式（3）和式（15）均为 ≤，且以 “Bondy and I” 归功。Combinatorica 引文的 original-conjecture 与 origin.sourceYear=1981 有据，Calcutta 引文是同一命题的另一处原文记录。两处的式子都省写圈长下限。Radziszowski 第 18 版第 61 页明写所有 n≥4，表 XII 给出排除 n=3 所需的 R₃(C₃)=17。第五节的定义给出对所有完全图边染色的量词，并以各色含对应图的普通子图为判据。取三个图都为 Cₙ，得到冻结稿所写的同色圈条件。通过完全图顶点限制的单调性，固定宿主顶点数的写法充要地表达原上界。https://users.renyi.hu/~p_erdos/1981-16.pdf#page=9 https://users.renyi.hu/~p_erdos/1981-32.pdf#page=5 https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61\n\n截至 Radziszowski 第 18 版的 2026-04-24，三色九圈数仍待确定，已知下界为 33，因此仅此实例就需要在 K₃₃ 上给出普遍保证或反例。该书目条目的 open-as-of 与日期相符。第 60 页说十圈是偶圈精确公式 R₃(Cₙ)=2n 的首个未定例，该事实针对更强的等式。Bloom 第 556 题的 2026-12-12 存档适合作为索引和文献背景。Tao 在 2025-09-01 的讨论解释了两种奇偶性的大长度定理如何把完整猜想归约为有限个长度。对每个剩余长度，染色与映射皆有限。这是有限归约。https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=61 https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf#page=60 https://www.erdosproblems.com/556 https://www.erdosproblems.com/forum/thread/556#post-278\n\nBondy 与 Erdős 1973 年论文第 53 页第 4 节提供奇圈下界 2^(k−1)(n−1)+1，三色即 4n−3。四个各有 n−1 个顶点的块内用第一色，两个半部各自的块间用第二色，半部之间用第三色。第一色的分量过小，其余两色均为二分图，故避开奇 n 圈。1973 年引文的角色是下界背景，提出年份以 1981 年可核实的记载为准。Palomar v1 归功 Skyler Niedzielski，其第二条声明 Erdos556.erdos_556.variants.odd_lower_bound 同样是下界，所用条件为 n≥3 且 n 为奇数。https://users.renyi.hu/~p_erdos/1973-22.pdf#page=8 https://data.palomar-registry.org/entries/PALOMAR-2026-12-04-000055-v1.json\n\nŁuczak 1999 年第 75 卷 174–187 页的 DOI 及作者可定位到公式题名的论文，英语引文用文字描述该公式题名。E556 条目记载一般的 (4+o(1))n 上界以及偶圈的 (3+o(1))n 上界。Kohayakawa、Simonovits 与 Skokan 2005 年定理 1.1 给出充分大奇 n 的 4n−3，§2.4 是证明提纲。Benevides 与 Skokan 2009 年给出充分大偶 n 的 2n，见综述第 60 页和出版 DOI。Jenssen 与 Skokan 的 arXiv v1 定理 1.2 给出任意固定 k≥2、充分大奇 n 时的 2^(k−1)(n−1)+1，定理 3.2 加强为稳定性结果。各进展引文覆盖渐近界、受限长度或反向下界，均以普通背景登记，故完整目标的书面解答角色未启用。https://doi.org/10.1006/jctb.1998.1874 https://users.renyi.hu/~miki/KohaSimSkokGraco.pdf#page=2 https://doi.org/10.1016/j.jctb.2008.12.002 https://arxiv.org/pdf/1608.05705v1#page=2\n\n冻结 README 的中英文题面与假设逐字段等于同版管理详情。指定的 KaTeX 0.19.1 严格渲染每种语言的 11 处题面公式与 2 处假设公式。MathML 显示了圈与完全图的正确下标、圈长条件 ≥ 以及上界 ≤，显示公式保留句末句点。固定 Target.lean 的 SHA-256 与审核坐标相符，管理详情的原命题正文逐字包含在冻结包装中。",
+  "source_digest": "13f91a80533eebed5d9380e4f96ef695ac443db49688a760e66341deb059340a",
+  "target_id": "proposition"
+}
