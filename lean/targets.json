@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085217-CF1D-ThreeColourCycleRamseyUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d5f3cdb2c33ac980487bf7941fcf048715b265bd20aafa43a1b818cb7b67349b",
+      "source": {
+        "revision": "36de974419e684e442514633b14753a0f83c9c3f",
+        "path": "README.md",
+        "sha256": "8f137df078e763f26f8e8521e11dab2d6551be90626e713083c204d6c8715b5c",
+        "authors": [
+          "J. A. Bondy",
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Combinatorica 1 (1981), Section V, equation (3), archive PDF page 9. Also Erdős, Lecture Notes in Mathematics 885 (1981), printed page 13, equation (15). Radziszowski, Small Ramsey Numbers, revision 18, Section 6.3.1, page 61, specifies lengths at least four.",
+        "prior_credit": "Bondy and Erdős proposed the upper bound and established the odd-cycle lower bound. Łuczak proved asymptotic upper bounds. Kohayakawa, Simonovits and Skokan proved the sharp value for sufficiently large odd lengths, and Benevides and Skokan determined the value for sufficiently large even lengths. Jenssen and Skokan later proved the large odd case for every fixed number of colours. Niedzielski formalised the lower bound for odd lengths."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $C_n$ be the cycle on $n$ vertices. For a graph $G$, let $R_3(G)$ be the least integer $m$ such that every colouring of the edges of the complete graph $K_m$ using three available colours contains a monochromatic copy of $G$ as a subgraph.\n\nProve that for every integer $n\\ge 4$, $$R_3(C_n)\\le 4n-3.$$ Equivalently, every three-colouring of the edges of $K_{4n-3}$ contains a monochromatic $n$-cycle.",
+          "title": "Bondy–Erdős conjecture on three-colour Ramsey numbers of cycles",
+          "value": "The statement fixes the sharp conjectured bound for odd lengths while covering both parities. Its formulation as a finite edge-colouring condition for each length lets Lean verify either a universal proof or a counterexample colouring."
+        },
+        "zh": {
+          "statement": "令 $C_n$ 为有 $n$ 个顶点的圈。对图 $G$，定义 $R_3(G)$ 为满足下述条件的最小整数 $m$。以三种颜色给完全图 $K_m$ 的边任意着色，所得图中必有一个与 $G$ 同构的单色子图。\n\n证明对每个整数 $n\\ge 4$，都有 $$R_3(C_n)\\le 4n-3.$$等价地，完全图 $K_{4n-3}$ 的任意三色边染色都含一个单色的 $n$ 圈。",
+          "title": "邦迪–埃尔德什关于圈的三色 Ramsey 数的猜想",
+          "value": "猜想涵盖奇偶两类圈长，其上界在奇圈情形可达到下界。将每个圈长的条件写成有限边染色命题后，Lean 可以核验统一证明或具体的反例染色。"
+        }
+      }
+    }
+  }
 }
